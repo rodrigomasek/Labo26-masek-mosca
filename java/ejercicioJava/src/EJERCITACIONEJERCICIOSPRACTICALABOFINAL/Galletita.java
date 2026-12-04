@@ -35,6 +35,7 @@ public class Galletita extends Preparacion implements Vendible{
     public void actualizarStock(int cant) throws StockInsuficienteException {
         if(cant <= this.getStockHecho()){
             System.out.println("Stock suficiente");
+            this.setStockHecho(this.getStockHecho() - cant);
         }else
         {
             throw new StockInsuficienteException("No hay stock suficiente");
@@ -54,8 +55,15 @@ public class Galletita extends Preparacion implements Vendible{
     }
 
     @Override
-    public double vender(int cant) {
-        return 0;
+    public double vender(int cant) throws StockInsuficienteException{
+        double impacto = 0;
+        try {
+            actualizarStock(cant);
+            impacto = calcularPrecio(cant);
+        }catch (StockInsuficienteException e){
+            throw new StockInsuficienteException(e.getMessage());
+        }
+        return impacto;
     }
 
 

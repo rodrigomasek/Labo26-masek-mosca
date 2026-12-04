@@ -40,4 +40,43 @@ public class Sistema {
         }
 
     }
+    public void ingredientesNegativos(Preparacion p)
+    {
+        if (p.getAzucar() < 0 || p.getHarina() < 0 || p.getHuevos() < 0 || p.getManteca() < 0)
+        {
+            throw new CantidadesInvalidasException("Ingrediente con cantidades invalidas");
+        }
+    }
+    public void nuevaPreparacion(Preparacion preparacion)
+    {
+        try {
+            ingredientesNegativos(preparacion);
+            this.preparacionesYstock.put(preparacion, 1);
+            preparacion.setStockHecho(1);
+            System.out.println("se ha agregado correctamente la preparacion");
+
+        }catch (CantidadesInvalidasException e)
+        {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public String productosVendibles()
+    {
+        int cant = 0;
+        for (Preparacion p : this.preparacionesYstock.keySet())
+        {
+            if(p instanceof Vendible) {cant ++;}
+        }
+        return "la cantidad de productos a la venta son: " + cant;
+    }
+
 }
+
+
+
+
+
+
+
+

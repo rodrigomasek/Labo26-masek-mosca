@@ -24,6 +24,7 @@ public class Brownie extends Preparacion implements Vendible{
     @Override
     public void actualizarStock(int cant) throws StockInsuficienteException {
         if(cant <= this.getStockHecho()){
+            this.setStockHecho(this.getStockHecho() - cant);
             System.out.println("Stock suficiente");
         }else
         {
