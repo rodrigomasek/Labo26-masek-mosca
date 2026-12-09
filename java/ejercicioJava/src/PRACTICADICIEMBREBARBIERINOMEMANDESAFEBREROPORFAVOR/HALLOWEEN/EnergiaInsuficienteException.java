@@ -1,4 +1,4 @@
-package PRACTICADICIEMBREBARBIERINOMEMANDESAFEBREROPORFAVOR;
+package PRACTICADICIEMBREBARBIERINOMEMANDESAFEBREROPORFAVOR.HALLOWEEN;
 
 public class EnergiaInsuficienteException extends RuntimeException {
     public EnergiaInsuficienteException(String message) {

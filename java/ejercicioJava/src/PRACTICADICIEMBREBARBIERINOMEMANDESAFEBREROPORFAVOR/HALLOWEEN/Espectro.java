@@ -1,4 +1,4 @@
-package PRACTICADICIEMBREBARBIERINOMEMANDESAFEBREROPORFAVOR;
+package PRACTICADICIEMBREBARBIERINOMEMANDESAFEBREROPORFAVOR.HALLOWEEN;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -31,3 +31,4 @@ public class Espectro extends Habitante implements EjecutorFuerzas{
         return true;
     }
 }
+
